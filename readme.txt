@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, refund, gdpr, eu
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 
 == Changelog ==
 
+= 1.4.1 =
+* Fix: the refund amount of a whole-order withdrawal showed 0 once the order had been refunded; it now shows the order total again.
+
 = 1.4.0 =
 * New: partial withdrawal. The withdrawal form lists the order's products with checkboxes (and a quantity picker for lines with more than one piece), so a customer can withdraw from only some of them.
 * New: admins can change the withdrawn products in the "Withdrawal cooling-off" box on the order screen; every change is logged as an order note.
@@ -170,6 +173,9 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Fixes the refund amount shown for already refunded whole-order withdrawals.
 
 = 1.4.0 =
 Customers can now withdraw from selected products only. If you override withdrawal-form.php in your theme, copy the new product list from the plugin template.
