@@ -101,7 +101,7 @@ class PCWB_Admin_List extends WP_List_Table {
             'order'          => __( 'Order', 'purchase-contract-withdrawal-button-for-woocommerce' ),
             'requested_at'   => __( 'Submitted', 'purchase-contract-withdrawal-button-for-woocommerce' ),
             'customer'       => __( 'Customer', 'purchase-contract-withdrawal-button-for-woocommerce' ),
-            'total'          => __( 'Total', 'purchase-contract-withdrawal-button-for-woocommerce' ),
+            'total'          => __( 'Refund amount', 'purchase-contract-withdrawal-button-for-woocommerce' ),
             'refund_account' => __( 'Refund account', 'purchase-contract-withdrawal-button-for-woocommerce' ),
             'source'         => __( 'Source', 'purchase-contract-withdrawal-button-for-woocommerce' ),
             'status'         => __( 'Status', 'purchase-contract-withdrawal-button-for-woocommerce' ),
@@ -324,7 +324,11 @@ class PCWB_Admin_List extends WP_List_Table {
                 $email = $order->get_billing_email();
                 return esc_html( $name ) . '<br><small>' . esc_html( $email ) . '</small>';
             case 'total':
-                return wp_kses_post( wc_price( $order->get_total(), [ 'currency' => $order->get_currency() ] ) );
+                $total = wp_kses_post( wc_price( pcwb_get_withdrawn_amount( $order ), [ 'currency' => $order->get_currency() ] ) );
+                if ( pcwb_is_partial( $order ) ) {
+                    $total .= '<br><small>' . esc_html__( 'partial', 'purchase-contract-withdrawal-button-for-woocommerce' ) . ': ' . esc_html( pcwb_format_withdrawn_items( $order ) ) . '</small>';
+                }
+                return $total;
             case 'refund_account':
                 $account = (string) $order->get_meta( '_pcwb_refund_account' );
                 return $account !== '' ? esc_html( $account ) : '<em>—</em>';
@@ -458,6 +462,8 @@ class PCWB_Admin_List extends WP_List_Table {
             'Total',
             'Currency',
             'Refund account',
+            'Withdrawn products',
+            'Refund amount',
             'Reason',
             'Source',
             'Status',
@@ -475,6 +481,8 @@ class PCWB_Admin_List extends WP_List_Table {
                     $order->get_total(),
                     $order->get_currency(),
                     (string) $order->get_meta( '_pcwb_refund_account' ),
+                    pcwb_format_withdrawn_items( $order ),
+                    pcwb_get_withdrawn_amount( $order ),
                     (string) $order->get_meta( '_pcwb_reason' ),
                     (string) $order->get_meta( '_pcwb_source' ),
                     $order->get_status(),

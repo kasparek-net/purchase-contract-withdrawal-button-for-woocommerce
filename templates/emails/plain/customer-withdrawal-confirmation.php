@@ -3,7 +3,7 @@
  * Customer withdrawal confirmation — plain text.
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.2.2
+ * @version 1.4.0
  *
  * @var WC_Order $order
  * @var string   $email_heading
@@ -26,13 +26,19 @@ printf(
 );
 echo "\n\n";
 
+echo esc_html__( 'Withdrawn products:', 'purchase-contract-withdrawal-button-for-woocommerce' ) . "\n";
+foreach ( pcwb_get_withdrawn_items( $order ) as $pcwb_line ) {
+    echo '- ' . esc_html( $pcwb_line['qty'] . '× ' . $pcwb_line['item']->get_name() ) . "\n";
+}
+echo "\n";
+
 echo esc_html__( 'Next steps:', 'purchase-contract-withdrawal-button-for-woocommerce' ) . "\n";
 echo '1. ' . esc_html__( 'Please return the goods to our address within 14 days of submitting this withdrawal.', 'purchase-contract-withdrawal-button-for-woocommerce' ) . "\n";
 echo '2. ' . esc_html__( 'We recommend shipping with tracking and insurance.', 'purchase-contract-withdrawal-button-for-woocommerce' ) . "\n";
 printf(
     /* translators: %s: total amount */
     '3. ' . esc_html__( 'Once we receive the goods we will refund the paid amount (%s) within 14 days.', 'purchase-contract-withdrawal-button-for-woocommerce' ),
-    esc_html( wp_strip_all_tags( wc_price( $order->get_total() ) ) )
+    esc_html( wp_strip_all_tags( wc_price( pcwb_get_withdrawn_amount( $order ), [ 'currency' => $order->get_currency() ] ) ) )
 );
 echo "\n\n";
 

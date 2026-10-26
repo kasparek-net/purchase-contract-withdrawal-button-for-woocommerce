@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Purchase Contract Withdrawal Button for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 15:41+0200\n"
+"POT-Creation-Date: 2026-10-26 10:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,15 +89,14 @@ msgid "Customer"
 msgstr ""
 
 #: includes/class-pcwb-admin-list.php:104
-#: templates/emails/admin-withdrawal-notification.php:49
-#: templates/emails/plain/admin-withdrawal-notification.php:28
-#: templates/withdrawal-form.php:72
-msgid "Total"
+#: templates/emails/admin-withdrawal-notification.php:64
+#: templates/emails/plain/admin-withdrawal-notification.php:30
+msgid "Refund amount"
 msgstr ""
 
 #: includes/class-pcwb-admin-list.php:105
-#: templates/emails/admin-withdrawal-notification.php:62
-#: templates/emails/plain/admin-withdrawal-notification.php:33
+#: templates/emails/admin-withdrawal-notification.php:77
+#: templates/emails/plain/admin-withdrawal-notification.php:35
 msgid "Refund account"
 msgstr ""
 
@@ -142,25 +141,29 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: includes/class-pcwb-admin-list.php:335
-msgid "guest"
-msgstr ""
-
-#: includes/class-pcwb-admin-list.php:337
-#: includes/class-pcwb-admin-order.php:235
-msgid "admin"
+#: includes/class-pcwb-admin-list.php:329
+msgid "partial"
 msgstr ""
 
 #: includes/class-pcwb-admin-list.php:339
+msgid "guest"
+msgstr ""
+
+#: includes/class-pcwb-admin-list.php:341
+#: includes/class-pcwb-admin-order.php:313
+msgid "admin"
+msgstr ""
+
+#: includes/class-pcwb-admin-list.php:343
 msgid "customer"
 msgstr ""
 
-#: includes/class-pcwb-admin-list.php:358
+#: includes/class-pcwb-admin-list.php:362
 msgid "Resolve"
 msgstr ""
 
 #. translators: %d: number of withdrawal records removed
-#: includes/class-pcwb-admin-list.php:391
+#: includes/class-pcwb-admin-list.php:395
 #, php-format
 msgid "%d withdrawal record removed."
 msgid_plural "%d withdrawal records removed."
@@ -168,16 +171,16 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of withdrawals resolved
-#: includes/class-pcwb-admin-list.php:397
+#: includes/class-pcwb-admin-list.php:401
 #, php-format
 msgid "%d withdrawal marked as resolved."
 msgid_plural "%d withdrawals marked as resolved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-pcwb-admin-list.php:411
-#: includes/class-pcwb-admin-list.php:425
-#: includes/class-pcwb-admin-list.php:439
+#: includes/class-pcwb-admin-list.php:415
+#: includes/class-pcwb-admin-list.php:429
+#: includes/class-pcwb-admin-list.php:443
 msgid "You do not have permission to do this."
 msgstr ""
 
@@ -215,27 +218,47 @@ msgstr ""
 msgid "Withdrawal submitted:"
 msgstr ""
 
-#: includes/class-pcwb-admin-order.php:109
+#: includes/class-pcwb-admin-order.php:110
 msgid "Resolved:"
 msgstr ""
 
-#: includes/class-pcwb-admin-order.php:111
+#: includes/class-pcwb-admin-order.php:112
 msgid "Use the Order actions box to mark this withdrawal as resolved."
 msgstr ""
 
-#: includes/class-pcwb-admin-order.php:197
+#: includes/class-pcwb-admin-order.php:204
+#: templates/emails/customer-withdrawal-confirmation.php:38
+#: templates/emails/plain/customer-withdrawal-confirmation.php:29
+msgid "Withdrawn products:"
+msgstr ""
+
+#: includes/class-pcwb-admin-order.php:227
+msgid "Refund amount:"
+msgstr ""
+
+#: includes/class-pcwb-admin-order.php:230
+msgid "Products only, shipping not included."
+msgstr ""
+
+#. translators: 1: admin display name, 2: list of withdrawn products
+#: includes/class-pcwb-admin-order.php:258
+#, php-format
+msgid "Withdrawn products changed by %1$s: %2$s"
+msgstr ""
+
+#: includes/class-pcwb-admin-order.php:275
 msgid "Mark withdrawal as resolved"
 msgstr ""
 
-#: includes/class-pcwb-admin-order.php:200
+#: includes/class-pcwb-admin-order.php:278
 msgid "Submit withdrawal on behalf of customer"
 msgstr ""
 
-#: includes/class-pcwb-admin-order.php:233
+#: includes/class-pcwb-admin-order.php:311
 msgid "guest form"
 msgstr ""
 
-#: includes/class-pcwb-admin-order.php:237
+#: includes/class-pcwb-admin-order.php:315
 msgid "customer account"
 msgstr ""
 
@@ -374,69 +397,91 @@ msgstr ""
 msgid "You must check the confirmation box to submit a withdrawal."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:251 includes/class-pcwb-guest.php:197
+#: includes/class-pcwb-frontend.php:272 includes/class-pcwb-guest.php:197
 msgid "A withdrawal has already been submitted for this order."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:255 includes/class-pcwb-guest.php:201
+#: includes/class-pcwb-frontend.php:276 includes/class-pcwb-guest.php:201
 msgid "This order is no longer eligible for withdrawal."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:263
+#: includes/class-pcwb-frontend.php:284
 msgid "Please enter the bank account number for the refund."
 msgstr ""
 
+#: includes/class-pcwb-frontend.php:288
+msgid "Please select at least one product you are withdrawing from."
+msgstr ""
+
+#. translators: %s: list of withdrawn products, e.g. "1× Dress, 2× Socks"
+#: includes/class-pcwb-frontend.php:307
+#, php-format
+msgid "Products: %s"
+msgstr ""
+
 #. translators: %s: customer-provided reason
-#: includes/class-pcwb-frontend.php:278
+#: includes/class-pcwb-frontend.php:310
 #, php-format
 msgid "Reason: %s"
 msgstr ""
 
 #. translators: %s: bank account for refund
-#: includes/class-pcwb-frontend.php:282
+#: includes/class-pcwb-frontend.php:314
 #, php-format
 msgid "Refund account: %s"
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:308
+#: includes/class-pcwb-frontend.php:340
 msgid "This order does not have a pending withdrawal."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:311
+#: includes/class-pcwb-frontend.php:343
 msgid "This withdrawal has already been resolved."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:321 includes/class-pcwb-frontend.php:375
+#: includes/class-pcwb-frontend.php:353 includes/class-pcwb-frontend.php:424
 msgid "an administrator"
 msgstr ""
 
 #. translators: %s: admin display name
-#: includes/class-pcwb-frontend.php:323
+#: includes/class-pcwb-frontend.php:355
 #, php-format
 msgid "Withdrawal marked as resolved by %s."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:342
+#: includes/class-pcwb-frontend.php:374
 msgid "This order does not have a withdrawal record."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:358
+#: includes/class-pcwb-frontend.php:391
 msgid ""
 "Withdrawal record removed by an administrator. The order itself was not "
 "deleted."
 msgstr ""
 
+#. translators: %s: list of products
+#: includes/class-pcwb-frontend.php:409
+#, php-format
+msgid "%s (whole order)"
+msgstr ""
+
+#. translators: 1: list of products, 2: refund amount
+#: includes/class-pcwb-frontend.php:412
+#, php-format
+msgid "%1$s (partial withdrawal, %2$s)"
+msgstr ""
+
 #. translators: %s: admin display name
-#: includes/class-pcwb-frontend.php:377
+#: includes/class-pcwb-frontend.php:426
 #, php-format
 msgid "Withdrawal submitted on behalf of the customer by %s."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:380
+#: includes/class-pcwb-frontend.php:429
 msgid "Customer (guest) submitted a withdrawal from the purchase contract."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:382
+#: includes/class-pcwb-frontend.php:431
 msgid "Customer submitted a withdrawal from the purchase contract."
 msgstr ""
 
@@ -606,7 +651,7 @@ msgid ""
 "be installed and active."
 msgstr ""
 
-#: purchase-contract-withdrawal-button-for-woocommerce.php:283
+#: purchase-contract-withdrawal-button-for-woocommerce.php:409
 msgid "Settings"
 msgstr ""
 
@@ -632,23 +677,38 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
+#: templates/emails/admin-withdrawal-notification.php:49
+#: templates/emails/plain/admin-withdrawal-notification.php:28
+#: templates/withdrawal-form.php:72
+msgid "Total"
+msgstr ""
+
 #: templates/emails/admin-withdrawal-notification.php:53
-#: templates/emails/plain/admin-withdrawal-notification.php:31
+#: templates/emails/plain/admin-withdrawal-notification.php:29
+msgid "Withdrawn products"
+msgstr ""
+
+#: templates/emails/admin-withdrawal-notification.php:59
+msgid "(whole order)"
+msgstr ""
+
+#: templates/emails/admin-withdrawal-notification.php:68
+#: templates/emails/plain/admin-withdrawal-notification.php:33
 msgid "Completion date"
 msgstr ""
 
-#: templates/emails/admin-withdrawal-notification.php:63
-#: templates/emails/plain/admin-withdrawal-notification.php:33
+#: templates/emails/admin-withdrawal-notification.php:78
+#: templates/emails/plain/admin-withdrawal-notification.php:35
 msgid "Original payment method"
 msgstr ""
 
-#: templates/emails/admin-withdrawal-notification.php:66
-#: templates/emails/plain/admin-withdrawal-notification.php:34
+#: templates/emails/admin-withdrawal-notification.php:81
+#: templates/emails/plain/admin-withdrawal-notification.php:36
 msgid "Reason"
 msgstr ""
 
-#: templates/emails/admin-withdrawal-notification.php:67
-#: templates/emails/plain/admin-withdrawal-notification.php:34
+#: templates/emails/admin-withdrawal-notification.php:82
+#: templates/emails/plain/admin-withdrawal-notification.php:36
 msgid "(not provided)"
 msgstr ""
 
@@ -666,35 +726,35 @@ msgid ""
 "%1$s placed on %2$s."
 msgstr ""
 
-#: templates/emails/customer-withdrawal-confirmation.php:38
+#: templates/emails/customer-withdrawal-confirmation.php:45
 msgid "Next steps"
 msgstr ""
 
-#: templates/emails/customer-withdrawal-confirmation.php:41
-#: templates/emails/plain/customer-withdrawal-confirmation.php:30
+#: templates/emails/customer-withdrawal-confirmation.php:48
+#: templates/emails/plain/customer-withdrawal-confirmation.php:36
 msgid ""
 "Please return the goods to our address within 14 days of submitting this "
 "withdrawal."
 msgstr ""
 
-#: templates/emails/customer-withdrawal-confirmation.php:42
-#: templates/emails/plain/customer-withdrawal-confirmation.php:31
+#: templates/emails/customer-withdrawal-confirmation.php:49
+#: templates/emails/plain/customer-withdrawal-confirmation.php:37
 msgid "We recommend shipping with tracking and insurance."
 msgstr ""
 
 #. translators: %s: total amount
-#: templates/emails/customer-withdrawal-confirmation.php:47
-#: templates/emails/plain/customer-withdrawal-confirmation.php:34
+#: templates/emails/customer-withdrawal-confirmation.php:54
+#: templates/emails/plain/customer-withdrawal-confirmation.php:40
 #, php-format
 msgid ""
 "Once we receive the goods we will refund the paid amount (%s) within 14 days."
 msgstr ""
 
-#: templates/emails/plain/admin-withdrawal-notification.php:36
+#: templates/emails/plain/admin-withdrawal-notification.php:38
 msgid "View order:"
 msgstr ""
 
-#: templates/emails/plain/customer-withdrawal-confirmation.php:29
+#: templates/emails/plain/customer-withdrawal-confirmation.php:35
 msgid "Next steps:"
 msgstr ""
 
@@ -732,41 +792,53 @@ msgstr ""
 msgid "Order date"
 msgstr ""
 
-#: templates/withdrawal-form.php:79
+#: templates/withdrawal-form.php:91
+msgid "Products you are withdrawing from"
+msgstr ""
+
+#: templates/withdrawal-form.php:93
+msgid "(untick the ones you are keeping)"
+msgstr ""
+
+#: templates/withdrawal-form.php:114
+msgid "Quantity"
+msgstr ""
+
+#: templates/withdrawal-form.php:130
 msgid "Bank account for refund"
 msgstr ""
 
-#: templates/withdrawal-form.php:81
+#: templates/withdrawal-form.php:132
 msgid "(required)"
 msgstr ""
 
-#: templates/withdrawal-form.php:83
+#: templates/withdrawal-form.php:134
 msgid "(optional — leave empty to refund to the original payment method)"
 msgstr ""
 
-#: templates/withdrawal-form.php:91
+#: templates/withdrawal-form.php:142
 msgid "Reason for withdrawal"
 msgstr ""
 
-#: templates/withdrawal-form.php:92
+#: templates/withdrawal-form.php:143
 msgid "(optional)"
 msgstr ""
 
-#: templates/withdrawal-form.php:100
+#: templates/withdrawal-form.php:151
 msgid "I confirm that I am withdrawing from the purchase contract"
 msgstr ""
 
-#: templates/withdrawal-form.php:101
+#: templates/withdrawal-form.php:152
 msgid ""
 "and I understand that I must return the purchased goods within 14 days of "
 "submitting this withdrawal. The refund will be issued after the returned "
 "goods are received."
 msgstr ""
 
-#: templates/withdrawal-form.php:107
+#: templates/withdrawal-form.php:158
 msgid "Confirm withdrawal"
 msgstr ""
 
-#: templates/withdrawal-form.php:110
+#: templates/withdrawal-form.php:161
 msgid "Cancel"
 msgstr ""

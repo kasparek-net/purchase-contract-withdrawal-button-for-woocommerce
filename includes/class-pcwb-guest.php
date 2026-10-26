@@ -106,7 +106,7 @@ class PCWB_Guest {
         $reason  = isset( $_POST['reason'] ) ? sanitize_textarea_field( wp_unslash( $_POST['reason'] ) ) : '';
         $account = isset( $_POST['refund_account'] ) ? sanitize_text_field( wp_unslash( $_POST['refund_account'] ) ) : '';
 
-        $result = PCWB_Frontend::do_submit( $order, $reason, $account, 'guest' );
+        $result = PCWB_Frontend::do_submit( $order, $reason, $account, 'guest', 0, PCWB_Frontend::items_from_post( $order ) );
         if ( is_wp_error( $result ) ) {
             wp_die( esc_html( $result->get_error_message() ), '', [ 'response' => 400 ] );
         }

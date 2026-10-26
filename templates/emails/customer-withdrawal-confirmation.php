@@ -5,7 +5,7 @@
  * Override by copying to yourtheme/purchase-contract-withdrawal-button-for-woocommerce/emails/customer-withdrawal-confirmation.php
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.2.2
+ * @version 1.4.0
  *
  * @var WC_Order $order
  * @var string   $email_heading
@@ -35,6 +35,13 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
     ?>
 </p>
 
+<p><strong><?php esc_html_e( 'Withdrawn products:', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></strong></p>
+<ul>
+    <?php foreach ( pcwb_get_withdrawn_items( $order ) as $pcwb_line ) : ?>
+        <li><?php echo esc_html( $pcwb_line['qty'] . '× ' . $pcwb_line['item']->get_name() ); ?></li>
+    <?php endforeach; ?>
+</ul>
+
 <h2><?php esc_html_e( 'Next steps', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></h2>
 
 <ol>
@@ -45,7 +52,7 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
         printf(
             /* translators: %s: total amount */
             esc_html__( 'Once we receive the goods we will refund the paid amount (%s) within 14 days.', 'purchase-contract-withdrawal-button-for-woocommerce' ),
-            wp_kses_post( wc_price( $order->get_total() ) )
+            wp_kses_post( wc_price( pcwb_get_withdrawn_amount( $order ), [ 'currency' => $order->get_currency() ] ) )
         );
         ?>
     </li>

@@ -3,7 +3,7 @@
  * Admin withdrawal notification — HTML.
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.2.2
+ * @version 1.4.0
  *
  * @var WC_Order $order
  * @var string   $reason
@@ -48,6 +48,21 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
     <tr>
         <th><?php esc_html_e( 'Total', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></th>
         <td><?php echo wp_kses_post( wc_price( $order->get_total() ) ); ?></td>
+    </tr>
+    <tr>
+        <th><?php esc_html_e( 'Withdrawn products', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></th>
+        <td>
+            <?php foreach ( pcwb_get_withdrawn_items( $order ) as $pcwb_line ) : ?>
+                <?php echo esc_html( $pcwb_line['qty'] . '× ' . $pcwb_line['item']->get_name() ); ?><br>
+            <?php endforeach; ?>
+            <?php if ( ! pcwb_is_partial( $order ) ) : ?>
+                <em><?php esc_html_e( '(whole order)', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></em>
+            <?php endif; ?>
+        </td>
+    </tr>
+    <tr>
+        <th><?php esc_html_e( 'Refund amount', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></th>
+        <td><?php echo wp_kses_post( wc_price( pcwb_get_withdrawn_amount( $order ), [ 'currency' => $order->get_currency() ] ) ); ?></td>
     </tr>
     <tr>
         <th><?php esc_html_e( 'Completion date', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></th>

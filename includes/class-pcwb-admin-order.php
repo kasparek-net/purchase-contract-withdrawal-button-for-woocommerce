@@ -105,6 +105,7 @@ class PCWB_Admin_Order {
                     (<?php echo esc_html( self::label_source( $source ) ); ?>)
                 <?php endif; ?>
             </p>
+            <?php self::render_items( $order ); ?>
             <?php if ( $resolved !== '' ) : ?>
                 <p><strong><?php esc_html_e( 'Resolved:', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></strong> <?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $resolved ) ) ); ?></p>
             <?php else : ?>
@@ -162,10 +163,19 @@ class PCWB_Admin_Order {
             return;
         }
 
+        $items = null;
+        if ( ! empty( $_POST['pcwb_items_shown'] ) && $order->get_meta( '_pcwb_requested_at' ) ) {
+            $items = PCWB_Frontend::items_from_post( $order );
+        }
+
         $raw = isset( $_POST['pcwb_delivered_at'] ) ? sanitize_text_field( wp_unslash( $_POST['pcwb_delivered_at'] ) ) : '';
 
         $saving = true;
         try {
+            if ( null !== $items ) {
+                self::update_items( $order, $items );
+            }
+
             if ( $raw === '' ) {
                 $order->delete_meta_data( '_pcwb_delivered_at' );
                 $order->save();
@@ -179,6 +189,74 @@ class PCWB_Admin_Order {
         } finally {
             $saving = false;
         }
+    }
+
+    /**
+     * Editable list of withdrawn products inside the meta box.
+     *
+     * @param WC_Order $order Order.
+     */
+    private static function render_items( WC_Order $order ) {
+        $stored = $order->get_meta( '_pcwb_items' );
+        $stored = is_array( $stored ) ? $stored : [];
+        ?>
+        <div class="pcwb-admin-items">
+            <strong><?php esc_html_e( 'Withdrawn products:', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></strong>
+            <input type="hidden" name="pcwb_items_shown" value="1">
+            <?php foreach ( $order->get_items() as $item_id => $item ) : ?>
+                <?php
+                $max = pcwb_get_item_max_qty( $order, $item );
+                if ( $max < 1 ) {
+                    continue;
+                }
+                $qty = empty( $stored ) ? $max : (int) ( $stored[ $item_id ] ?? 0 );
+                ?>
+                <p style="margin:6px 0;">
+                    <label>
+                        <input type="checkbox" name="pcwb_items[<?php echo esc_attr( $item_id ); ?>]" value="1" <?php checked( $qty > 0 ); ?>>
+                        <?php echo esc_html( $item->get_name() ); ?>
+                    </label>
+                    <?php if ( $max > 1 ) : ?>
+                        <br>
+                        <input type="number" name="pcwb_qty[<?php echo esc_attr( $item_id ); ?>]" value="<?php echo esc_attr( max( 1, $qty ) ); ?>" min="1" max="<?php echo esc_attr( $max ); ?>" step="1" style="width:60px;margin-left:24px;">
+                        / <?php echo esc_html( $max ); ?>
+                    <?php endif; ?>
+                </p>
+            <?php endforeach; ?>
+            <p>
+                <?php esc_html_e( 'Refund amount:', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?>
+                <strong><?php echo wp_kses_post( wc_price( pcwb_get_withdrawn_amount( $order ), [ 'currency' => $order->get_currency() ] ) ); ?></strong>
+                <?php if ( pcwb_is_partial( $order ) ) : ?>
+                    <br><span class="description"><?php esc_html_e( 'Products only, shipping not included.', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></span>
+                <?php endif; ?>
+            </p>
+        </div>
+        <?php
+    }
+
+    /**
+     * Store a changed product selection and log it to the order notes.
+     *
+     * @param WC_Order $order Order.
+     * @param array    $items Item ID => qty; [] = whole order.
+     */
+    private static function update_items( WC_Order $order, array $items ) {
+        $current = $order->get_meta( '_pcwb_items' );
+        $current = is_array( $current ) ? $current : [];
+        if ( $current == $items ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- Key order may differ.
+            return;
+        }
+
+        if ( empty( $items ) ) {
+            $order->delete_meta_data( '_pcwb_items' );
+        } else {
+            $order->update_meta_data( '_pcwb_items', $items );
+        }
+
+        $user = wp_get_current_user();
+        /* translators: 1: admin display name, 2: list of withdrawn products */
+        $order->add_order_note( sprintf( __( 'Withdrawn products changed by %1$s: %2$s', 'purchase-contract-withdrawal-button-for-woocommerce' ), $user->display_name, PCWB_Frontend::items_summary( $order ) ) );
+        $order->save();
     }
 
     /**

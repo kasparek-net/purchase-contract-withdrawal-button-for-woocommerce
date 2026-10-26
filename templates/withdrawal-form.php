@@ -6,7 +6,7 @@
  * yourtheme/purchase-contract-withdrawal-button-for-woocommerce/withdrawal-form.php
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.3.8
+ * @version 1.4.0
  *
  * @var WC_Order $order
  * @var string   $back_url
@@ -73,6 +73,57 @@ $account_required = pcwb_is_refund_account_required();
             <td><?php echo wp_kses_post( wc_price( $order->get_total() ) ); ?></td>
         </tr>
     </table>
+
+    <?php
+    // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template-scoped variables.
+    $lines = [];
+    foreach ( $order->get_items() as $item_id => $item ) {
+        $max = pcwb_get_item_max_qty( $order, $item );
+        if ( $max > 0 ) {
+            $lines[ $item_id ] = [ $item, $max ];
+        }
+    }
+    $selectable = count( $lines ) > 1 || ( 1 === count( $lines ) && reset( $lines )[1] > 1 );
+    ?>
+    <div class="pcwb-field pcwb-items">
+        <input type="hidden" name="pcwb_items_shown" value="1">
+        <p class="pcwb-items-heading">
+            <strong><?php esc_html_e( 'Products you are withdrawing from', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></strong>
+            <?php if ( $selectable ) : ?>
+                <?php esc_html_e( '(untick the ones you are keeping)', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?>
+            <?php endif; ?>
+        </p>
+        <ul class="pcwb-items-list">
+            <?php foreach ( $lines as $item_id => $line ) : ?>
+                <?php
+                list( $item, $max ) = $line;
+                $unit = ( (float) $item->get_total() + (float) $item->get_total_tax() ) / max( 1, (int) $item->get_quantity() );
+                ?>
+                <li class="pcwb-item">
+                    <label class="pcwb-item-label">
+                        <?php if ( $selectable ) : ?>
+                            <input type="checkbox" name="pcwb_items[<?php echo esc_attr( $item_id ); ?>]" value="1" checked>
+                        <?php else : ?>
+                            <input type="hidden" name="pcwb_items[<?php echo esc_attr( $item_id ); ?>]" value="1">
+                        <?php endif; ?>
+                        <span class="pcwb-item-name"><?php echo esc_html( $item->get_name() ); ?></span>
+                        <span class="pcwb-item-price"><?php echo wp_kses_post( wc_price( $unit, [ 'currency' => $order->get_currency() ] ) ); ?></span>
+                    </label>
+                    <?php if ( $max > 1 ) : ?>
+                        <label class="pcwb-item-qty">
+                            <?php esc_html_e( 'Quantity', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?>
+                            <select name="pcwb_qty[<?php echo esc_attr( $item_id ); ?>]">
+                                <?php for ( $i = $max; $i >= 1; $i-- ) : ?>
+                                    <option value="<?php echo esc_attr( $i ); ?>"><?php echo esc_html( $i . ' / ' . $max ); ?></option>
+                                <?php endfor; ?>
+                            </select>
+                        </label>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+    <?php // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>
 
     <p class="pcwb-field">
         <label for="pcwb_account">

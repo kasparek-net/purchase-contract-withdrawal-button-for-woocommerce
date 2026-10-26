@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, refund, gdpr, eu
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.8
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,7 @@ The plugin is not legal advice. Merchants remain responsible for ensuring their 
 = Features =
 
 * **Two-step submission** — button click → form with details → explicit confirmation
+* **Partial withdrawal** — the customer ticks the products (and quantities) they are returning; the admin can adjust the selection later in the order. Emails, the Withdrawals screen and CSV show the products and the amount to refund
 * **Guest shortcode** — optional `[pcwb_withdrawal_form]` for non-logged-in customers (order number + billing email lookup, rate-limited)
 * **Configurable cooling-off period** — default 14 days, adjustable per store
 * **Date of delivery meta box** — admin can record when the goods were received; the cooling-off period then runs from that date (legally correct under EU law)
@@ -100,6 +101,12 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 
 == Changelog ==
 
+= 1.4.0 =
+* New: partial withdrawal. The withdrawal form lists the order's products with checkboxes (and a quantity picker for lines with more than one piece), so a customer can withdraw from only some of them.
+* New: admins can change the withdrawn products in the "Withdrawal cooling-off" box on the order screen; every change is logged as an order note.
+* Emails, the Withdrawals screen and the CSV export show the withdrawn products and the amount to refund (products incl. tax; shipping only for a whole-order withdrawal).
+* Existing withdrawals and theme overrides of `withdrawal-form.php` keep working as whole-order withdrawals.
+
 = 1.3.8 =
 * New: setting "Refund bank account" makes the bank account field mandatory in the withdrawal form (customer and guest). Useful for stores that refund by bank transfer rather than through the payment gateway.
 
@@ -163,6 +170,9 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Customers can now withdraw from selected products only. If you override withdrawal-form.php in your theme, copy the new product list from the plugin template.
 
 = 1.3.8 =
 Adds an option to require a bank account for the refund in the withdrawal form. Off by default.

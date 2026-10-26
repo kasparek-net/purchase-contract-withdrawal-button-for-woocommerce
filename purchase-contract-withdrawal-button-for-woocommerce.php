@@ -3,7 +3,7 @@
  * Plugin Name: Purchase Contract Withdrawal Button for WooCommerce
  * Plugin URI: https://github.com/kasparek-net/purchase-contract-withdrawal-button-for-woocommerce
  * Description: Adds a "Withdraw from purchase contract" button for logged-in customers and an optional shortcode-based form for guests. Centralised admin overview of withdrawal requests, CSV export, configurable cooling-off period and reference date, automated emails. Designed to comply with EU Directive 2023/2673 — required in the Czech Republic from 19 June 2026 (§ 1830a Civil Code).
- * Version: 1.3.8
+ * Version: 1.4.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PCWB_VERSION', '1.3.8' );
+define( 'PCWB_VERSION', '1.4.0' );
 define( 'PCWB_PLUGIN_FILE', __FILE__ );
 define( 'PCWB_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PCWB_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -260,6 +260,132 @@ function pcwb_get_period_reference_date( $order ) {
 
     $filtered = apply_filters( 'pcwb_period_reference_date', $reference, $order );
     return $filtered instanceof DateTimeInterface ? $filtered : $reference;
+}
+
+/**
+ * Maximum quantity of an order line that can still be withdrawn (ordered minus already refunded).
+ *
+ * @param WC_Order              $order Order.
+ * @param WC_Order_Item_Product $item  Line item.
+ * @return int
+ */
+function pcwb_get_item_max_qty( $order, $item ) {
+    return max( 0, (int) $item->get_quantity() + (int) $order->get_qty_refunded_for_item( $item->get_id() ) );
+}
+
+/**
+ * Turn submitted item checkboxes and quantities into a clean selection.
+ *
+ * Only product lines of the given order are accepted and quantities are clamped
+ * to what can still be withdrawn. A selection covering every line in full is
+ * stored as an empty array, which means "the whole order".
+ *
+ * @param WC_Order $order       Order.
+ * @param array    $raw_checked Item ID => anything truthy for checked lines.
+ * @param array    $raw_qty     Item ID => requested quantity.
+ * @return array Item ID => quantity; empty array = whole order; null when nothing was selected.
+ */
+function pcwb_sanitize_items( $order, $raw_checked, $raw_qty ) {
+    $raw_checked = is_array( $raw_checked ) ? $raw_checked : [];
+    $raw_qty     = is_array( $raw_qty ) ? $raw_qty : [];
+    $selected    = [];
+    $complete    = true;
+
+    foreach ( $order->get_items() as $item_id => $item ) {
+        $max = pcwb_get_item_max_qty( $order, $item );
+        if ( $max < 1 ) {
+            continue;
+        }
+        if ( empty( $raw_checked[ $item_id ] ) ) {
+            $complete = false;
+            continue;
+        }
+        $qty = isset( $raw_qty[ $item_id ] ) ? absint( $raw_qty[ $item_id ] ) : $max;
+        $qty = min( max( $qty, 1 ), $max );
+        if ( $qty < $max ) {
+            $complete = false;
+        }
+        $selected[ (int) $item_id ] = $qty;
+    }
+
+    if ( empty( $selected ) ) {
+        return null;
+    }
+    return $complete ? [] : $selected;
+}
+
+/**
+ * Whether the withdrawal covers only some of the order's products.
+ *
+ * @param WC_Order $order Order.
+ * @return bool
+ */
+function pcwb_is_partial( $order ) {
+    $items = $order->get_meta( '_pcwb_items' );
+    return is_array( $items ) && ! empty( $items );
+}
+
+/**
+ * Products the withdrawal applies to.
+ *
+ * @param WC_Order $order Order.
+ * @return array List of [ 'item' => WC_Order_Item_Product, 'qty' => int ].
+ */
+function pcwb_get_withdrawn_items( $order ) {
+    $stored = $order->get_meta( '_pcwb_items' );
+    $stored = is_array( $stored ) ? $stored : [];
+    $lines  = [];
+
+    foreach ( $order->get_items() as $item_id => $item ) {
+        if ( empty( $stored ) ) {
+            $qty = pcwb_get_item_max_qty( $order, $item );
+        } else {
+            $qty = isset( $stored[ $item_id ] ) ? (int) $stored[ $item_id ] : 0;
+        }
+        if ( $qty > 0 ) {
+            $lines[] = [
+                'item' => $item,
+                'qty'  => $qty,
+            ];
+        }
+    }
+    return $lines;
+}
+
+/**
+ * Human-readable list of withdrawn products, e.g. "1× Dress, 2× Socks".
+ *
+ * @param WC_Order $order Order.
+ * @return string
+ */
+function pcwb_format_withdrawn_items( $order ) {
+    $parts = [];
+    foreach ( pcwb_get_withdrawn_items( $order ) as $line ) {
+        $parts[] = $line['qty'] . '× ' . $line['item']->get_name();
+    }
+    return implode( ', ', $parts );
+}
+
+/**
+ * Amount to refund: the order total (minus earlier refunds) for a full withdrawal,
+ * otherwise the selected products incl. tax (shipping is not included).
+ *
+ * @param WC_Order $order Order.
+ * @return float
+ */
+function pcwb_get_withdrawn_amount( $order ) {
+    if ( ! pcwb_is_partial( $order ) ) {
+        $amount = (float) $order->get_total() - (float) $order->get_total_refunded();
+    } else {
+        $amount = 0.0;
+        foreach ( pcwb_get_withdrawn_items( $order ) as $line ) {
+            $item     = $line['item'];
+            $ordered  = max( 1, (int) $item->get_quantity() );
+            $amount  += ( (float) $item->get_total() + (float) $item->get_total_tax() ) / $ordered * $line['qty'];
+        }
+        $amount = round( $amount, wc_get_price_decimals() );
+    }
+    return (float) apply_filters( 'pcwb_withdrawn_amount', $amount, $order );
 }
 
 /**

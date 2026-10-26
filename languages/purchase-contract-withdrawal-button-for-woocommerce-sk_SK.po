@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Purchase Contract Withdrawal Button for WooCommerce 1.2.0\n"
+"Project-Id-Version: Purchase Contract Withdrawal Button for WooCommerce "
+"1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 15:41+0200\n"
+"POT-Creation-Date: 2026-10-26 10:47+0100\n"
 "PO-Revision-Date: 2026-05-25 10:00+0000\n"
 "Last-Translator: Jakub Kašpárek\n"
 "Language-Team: Slovak\n"
@@ -18,7 +19,9 @@ msgid "Withdrawal"
 msgstr ""
 
 #: includes/class-pcwb-account.php:93
-msgid "Below are your orders that are still within the withdrawal (cooling-off) period. You may withdraw from the purchase contract for any of them."
+msgid ""
+"Below are your orders that are still within the withdrawal (cooling-off) "
+"period. You may withdraw from the purchase contract for any of them."
 msgstr ""
 
 #: includes/class-pcwb-account.php:96
@@ -82,15 +85,14 @@ msgid "Customer"
 msgstr "Zákazník"
 
 #: includes/class-pcwb-admin-list.php:104
-#: templates/emails/admin-withdrawal-notification.php:49
-#: templates/emails/plain/admin-withdrawal-notification.php:28
-#: templates/withdrawal-form.php:72
-msgid "Total"
-msgstr "Celková suma"
+#: templates/emails/admin-withdrawal-notification.php:64
+#: templates/emails/plain/admin-withdrawal-notification.php:30
+msgid "Refund amount"
+msgstr "Suma na vrátenie"
 
 #: includes/class-pcwb-admin-list.php:105
-#: templates/emails/admin-withdrawal-notification.php:62
-#: templates/emails/plain/admin-withdrawal-notification.php:33
+#: templates/emails/admin-withdrawal-notification.php:77
+#: templates/emails/plain/admin-withdrawal-notification.php:35
 msgid "Refund account"
 msgstr "Účet pre vrátenie"
 
@@ -126,32 +128,38 @@ msgstr "Čakajúce"
 #. translators: %s: order number
 #: includes/class-pcwb-admin-list.php:309
 #, php-format
-msgid "Remove the withdrawal record from order #%s? The order itself will NOT be deleted."
+msgid ""
+"Remove the withdrawal record from order #%s? The order itself will NOT be "
+"deleted."
 msgstr ""
 
 #: includes/class-pcwb-admin-list.php:315
 msgid "Delete"
 msgstr ""
 
-#: includes/class-pcwb-admin-list.php:335
+#: includes/class-pcwb-admin-list.php:329
+msgid "partial"
+msgstr "čiastočné"
+
+#: includes/class-pcwb-admin-list.php:339
 msgid "guest"
 msgstr "hosť"
 
-#: includes/class-pcwb-admin-list.php:337
-#: includes/class-pcwb-admin-order.php:235
+#: includes/class-pcwb-admin-list.php:341
+#: includes/class-pcwb-admin-order.php:313
 msgid "admin"
 msgstr "admin"
 
-#: includes/class-pcwb-admin-list.php:339
+#: includes/class-pcwb-admin-list.php:343
 msgid "customer"
 msgstr "zákazník"
 
-#: includes/class-pcwb-admin-list.php:358
+#: includes/class-pcwb-admin-list.php:362
 msgid "Resolve"
 msgstr "Vybaviť"
 
 #. translators: %d: number of withdrawal records removed
-#: includes/class-pcwb-admin-list.php:391
+#: includes/class-pcwb-admin-list.php:395
 #, php-format
 msgid "%d withdrawal record removed."
 msgid_plural "%d withdrawal records removed."
@@ -160,7 +168,7 @@ msgstr[1] ""
 msgstr[2] ""
 
 #. translators: %d: number of withdrawals resolved
-#: includes/class-pcwb-admin-list.php:397
+#: includes/class-pcwb-admin-list.php:401
 #, php-format
 msgid "%d withdrawal marked as resolved."
 msgid_plural "%d withdrawals marked as resolved."
@@ -168,9 +176,9 @@ msgstr[0] "%d odstúpenie označené ako vybavené."
 msgstr[1] "%d odstúpenia označené ako vybavené."
 msgstr[2] "%d odstúpení označených ako vybavené."
 
-#: includes/class-pcwb-admin-list.php:411
-#: includes/class-pcwb-admin-list.php:425
-#: includes/class-pcwb-admin-list.php:439
+#: includes/class-pcwb-admin-list.php:415
+#: includes/class-pcwb-admin-list.php:429
+#: includes/class-pcwb-admin-list.php:443
 msgid "You do not have permission to do this."
 msgstr "Na túto akciu nemáte oprávnenie."
 
@@ -183,8 +191,12 @@ msgid "Date of delivery"
 msgstr "Dátum doručenia"
 
 #: includes/class-pcwb-admin-order.php:81
-msgid "Date the customer received the goods. Used as the reference date for the cooling-off period (leave empty to use the order completion date)."
-msgstr "Dátum, kedy zákazník prevzal tovar. Slúži ako východiskový dátum pre lehotu na odstúpenie (ponechajte prázdne pre použitie dátumu dokončenia objednávky)."
+msgid ""
+"Date the customer received the goods. Used as the reference date for the "
+"cooling-off period (leave empty to use the order completion date)."
+msgstr ""
+"Dátum, kedy zákazník prevzal tovar. Slúži ako východiskový dátum pre lehotu "
+"na odstúpenie (ponechajte prázdne pre použitie dátumu dokončenia objednávky)."
 
 #: includes/class-pcwb-admin-order.php:86
 msgid "Cooling-off ends:"
@@ -207,27 +219,47 @@ msgstr "vypršala"
 msgid "Withdrawal submitted:"
 msgstr "Odstúpenie podané:"
 
-#: includes/class-pcwb-admin-order.php:109
+#: includes/class-pcwb-admin-order.php:110
 msgid "Resolved:"
 msgstr "Vybavené:"
 
-#: includes/class-pcwb-admin-order.php:111
+#: includes/class-pcwb-admin-order.php:112
 msgid "Use the Order actions box to mark this withdrawal as resolved."
 msgstr "Použite box Akcie objednávky na označenie odstúpenia ako vybavené."
 
-#: includes/class-pcwb-admin-order.php:197
+#: includes/class-pcwb-admin-order.php:204
+#: templates/emails/customer-withdrawal-confirmation.php:38
+#: templates/emails/plain/customer-withdrawal-confirmation.php:29
+msgid "Withdrawn products:"
+msgstr "Vracané produkty:"
+
+#: includes/class-pcwb-admin-order.php:227
+msgid "Refund amount:"
+msgstr "Suma na vrátenie:"
+
+#: includes/class-pcwb-admin-order.php:230
+msgid "Products only, shipping not included."
+msgstr "Len produkty, bez dopravy."
+
+#. translators: 1: admin display name, 2: list of withdrawn products
+#: includes/class-pcwb-admin-order.php:258
+#, php-format
+msgid "Withdrawn products changed by %1$s: %2$s"
+msgstr "Výber produktov na odstúpenie upravil(a) %1$s: %2$s"
+
+#: includes/class-pcwb-admin-order.php:275
 msgid "Mark withdrawal as resolved"
 msgstr "Označiť odstúpenie ako vybavené"
 
-#: includes/class-pcwb-admin-order.php:200
+#: includes/class-pcwb-admin-order.php:278
 msgid "Submit withdrawal on behalf of customer"
 msgstr "Podať odstúpenie v mene zákazníka"
 
-#: includes/class-pcwb-admin-order.php:233
+#: includes/class-pcwb-admin-order.php:311
 msgid "guest form"
 msgstr "formulár pre hostí"
 
-#: includes/class-pcwb-admin-order.php:237
+#: includes/class-pcwb-admin-order.php:315
 msgid "customer account"
 msgstr "zákaznícky účet"
 
@@ -293,19 +325,22 @@ msgid "Withdrawal confirmation (customer)"
 msgstr "Potvrdenie odstúpenia od zmluvy (zákazník)"
 
 #: includes/class-pcwb-email-customer.php:22
-msgid "Sent to the customer after they submit a withdrawal from a purchase contract."
+msgid ""
+"Sent to the customer after they submit a withdrawal from a purchase contract."
 msgstr "Odoslané zákazníkovi po podaní odstúpenia od kúpnej zmluvy."
 
 #: includes/class-pcwb-email-customer.php:40
 msgid "[{site_title}] Withdrawal confirmation — order #{order_number}"
-msgstr "[{site_title}] Potvrdenie odstúpenia od zmluvy — objednávka #{order_number}"
+msgstr ""
+"[{site_title}] Potvrdenie odstúpenia od zmluvy — objednávka #{order_number}"
 
 #: includes/class-pcwb-email-customer.php:44
 msgid "Withdrawal confirmation"
 msgstr "Potvrdenie odstúpenia od zmluvy"
 
 #: includes/class-pcwb-email-customer.php:101
-msgid "If you have any questions about your withdrawal, please reply to this email."
+msgid ""
+"If you have any questions about your withdrawal, please reply to this email."
 msgstr "V prípade otázok k vášmu odstúpeniu odpovedzte prosím na tento email."
 
 #: includes/class-pcwb-frontend.php:90 templates/guest-lookup.php:20
@@ -313,16 +348,24 @@ msgid "Withdraw from purchase contract"
 msgstr "Odstúpiť od kúpnej zmluvy"
 
 #: includes/class-pcwb-frontend.php:119
-msgid "This order is no longer eligible for withdrawal (the cooling-off period has expired, or a withdrawal has already been submitted)."
-msgstr "Pre túto objednávku už nie je možné podať odstúpenie (vypršala lehota alebo už bolo odstúpenie podané)."
+msgid ""
+"This order is no longer eligible for withdrawal (the cooling-off period has "
+"expired, or a withdrawal has already been submitted)."
+msgstr ""
+"Pre túto objednávku už nie je možné podať odstúpenie (vypršala lehota alebo "
+"už bolo odstúpenie podané)."
 
 #: includes/class-pcwb-frontend.php:120
 msgid "Back to order"
 msgstr "Späť na objednávku"
 
 #: includes/class-pcwb-frontend.php:154
-msgid "Your withdrawal has been submitted. A confirmation has been sent to your email. We will be in touch with return instructions."
-msgstr "Vaše odstúpenie od zmluvy bolo úspešne podané. Potvrdenie sme zaslali na váš email. Čoskoro sa vám ozveme s pokynmi na vrátenie tovaru."
+msgid ""
+"Your withdrawal has been submitted. A confirmation has been sent to your "
+"email. We will be in touch with return instructions."
+msgstr ""
+"Vaše odstúpenie od zmluvy bolo úspešne podané. Potvrdenie sme zaslali na váš "
+"email. Čoskoro sa vám ozveme s pokynmi na vrátenie tovaru."
 
 #: includes/class-pcwb-frontend.php:167
 msgid "Withdrawal has been submitted"
@@ -361,76 +404,105 @@ msgid "You must check the confirmation box to submit a withdrawal."
 msgstr "Pre podanie odstúpenia musíte zaškrtnúť potvrdzovacie políčko."
 
 # === 1.2.0 strings ===
-#: includes/class-pcwb-frontend.php:251 includes/class-pcwb-guest.php:197
+#: includes/class-pcwb-frontend.php:272 includes/class-pcwb-guest.php:197
 msgid "A withdrawal has already been submitted for this order."
 msgstr "Pre túto objednávku už bolo odstúpenie podané."
 
-#: includes/class-pcwb-frontend.php:255 includes/class-pcwb-guest.php:201
+#: includes/class-pcwb-frontend.php:276 includes/class-pcwb-guest.php:201
 msgid "This order is no longer eligible for withdrawal."
 msgstr "Pre túto objednávku už nie je možné podať odstúpenie."
 
-#: includes/class-pcwb-frontend.php:263
+#: includes/class-pcwb-frontend.php:284
 msgid "Please enter the bank account number for the refund."
 msgstr "Zadajte prosím číslo bankového účtu na vrátenie peňazí."
 
+#: includes/class-pcwb-frontend.php:288
+msgid "Please select at least one product you are withdrawing from."
+msgstr "Vyberte aspoň jeden produkt, od ktorého odstupujete."
+
+#. translators: %s: list of withdrawn products, e.g. "1× Dress, 2× Socks"
+#: includes/class-pcwb-frontend.php:307
+#, php-format
+msgid "Products: %s"
+msgstr "Produkty: %s"
+
 #. translators: %s: customer-provided reason
-#: includes/class-pcwb-frontend.php:278
+#: includes/class-pcwb-frontend.php:310
 #, php-format
 msgid "Reason: %s"
 msgstr "Dôvod: %s"
 
 #. translators: %s: bank account for refund
-#: includes/class-pcwb-frontend.php:282
+#: includes/class-pcwb-frontend.php:314
 #, php-format
 msgid "Refund account: %s"
 msgstr "Účet pre vrátenie: %s"
 
-#: includes/class-pcwb-frontend.php:308
+#: includes/class-pcwb-frontend.php:340
 msgid "This order does not have a pending withdrawal."
 msgstr "Táto objednávka nemá žiadne nevybavené odstúpenie."
 
-#: includes/class-pcwb-frontend.php:311
+#: includes/class-pcwb-frontend.php:343
 msgid "This withdrawal has already been resolved."
 msgstr "Toto odstúpenie už bolo vybavené."
 
-#: includes/class-pcwb-frontend.php:321 includes/class-pcwb-frontend.php:375
+#: includes/class-pcwb-frontend.php:353 includes/class-pcwb-frontend.php:424
 msgid "an administrator"
 msgstr "správca"
 
 #. translators: %s: admin display name
-#: includes/class-pcwb-frontend.php:323
+#: includes/class-pcwb-frontend.php:355
 #, php-format
 msgid "Withdrawal marked as resolved by %s."
 msgstr "Odstúpenie označené ako vybavené používateľom %s."
 
-#: includes/class-pcwb-frontend.php:342
+#: includes/class-pcwb-frontend.php:374
 msgid "This order does not have a withdrawal record."
 msgstr ""
 
-#: includes/class-pcwb-frontend.php:358
-msgid "Withdrawal record removed by an administrator. The order itself was not deleted."
+#: includes/class-pcwb-frontend.php:391
+msgid ""
+"Withdrawal record removed by an administrator. The order itself was not "
+"deleted."
 msgstr ""
 
+#. translators: %s: list of products
+#: includes/class-pcwb-frontend.php:409
+#, php-format
+msgid "%s (whole order)"
+msgstr "%s (celá objednávka)"
+
+#. translators: 1: list of products, 2: refund amount
+#: includes/class-pcwb-frontend.php:412
+#, php-format
+msgid "%1$s (partial withdrawal, %2$s)"
+msgstr "%1$s (čiastočné odstúpenie, %2$s)"
+
 #. translators: %s: admin display name
-#: includes/class-pcwb-frontend.php:377
+#: includes/class-pcwb-frontend.php:426
 #, php-format
 msgid "Withdrawal submitted on behalf of the customer by %s."
 msgstr "Odstúpenie podané v mene zákazníka používateľom %s."
 
-#: includes/class-pcwb-frontend.php:380
+#: includes/class-pcwb-frontend.php:429
 msgid "Customer (guest) submitted a withdrawal from the purchase contract."
 msgstr "Zákazník (hosť) podal odstúpenie od kúpnej zmluvy."
 
-#: includes/class-pcwb-frontend.php:382
+#: includes/class-pcwb-frontend.php:431
 msgid "Customer submitted a withdrawal from the purchase contract."
 msgstr "Zákazník podal odstúpenie od kúpnej zmluvy."
 
 #: includes/class-pcwb-guest.php:35
-msgid "The withdrawal form is not currently available. Please contact the store."
-msgstr "Formulár na odstúpenie od zmluvy momentálne nie je k dispozícii. Kontaktujte prosím obchod."
+msgid ""
+"The withdrawal form is not currently available. Please contact the store."
+msgstr ""
+"Formulár na odstúpenie od zmluvy momentálne nie je k dispozícii. Kontaktujte "
+"prosím obchod."
 
 #: includes/class-pcwb-guest.php:44
-msgid "Your withdrawal has been submitted. A confirmation has been sent to your email."
+msgid ""
+"Your withdrawal has been submitted. A confirmation has been sent to your "
+"email."
 msgstr "Vaše odstúpenie bolo podané. Potvrdenie sme zaslali na váš e-mail."
 
 #: includes/class-pcwb-guest.php:98
@@ -496,8 +568,12 @@ msgid "Cooling-off period (days)"
 msgstr "Lehota na odstúpenie (dni)"
 
 #: includes/class-pcwb-settings.php:230
-msgid "How long after the reference date (order completion) the withdrawal button stays visible. EU standard is 14 days."
-msgstr "Ako dlho po dátume dokončenia objednávky zostáva tlačidlo viditeľné. EU štandard je 14 dní."
+msgid ""
+"How long after the reference date (order completion) the withdrawal button "
+"stays visible. EU standard is 14 days."
+msgstr ""
+"Ako dlho po dátume dokončenia objednávky zostáva tlačidlo viditeľné. EU "
+"štandard je 14 dní."
 
 #: includes/class-pcwb-settings.php:235
 msgid "Eligible order statuses"
@@ -522,7 +598,8 @@ msgid "Status after submission"
 msgstr "Stav po podaní odstúpenia"
 
 #: includes/class-pcwb-settings.php:283
-msgid "Order status applied automatically after the customer submits a withdrawal."
+msgid ""
+"Order status applied automatically after the customer submits a withdrawal."
 msgstr "Stav objednávky automaticky nastavený po podaní odstúpenia zákazníkom."
 
 #: includes/class-pcwb-settings.php:288
@@ -530,7 +607,9 @@ msgid "Button positions"
 msgstr ""
 
 #: includes/class-pcwb-settings.php:298
-msgid "Where the withdrawal button appears in the customer view. You can select more than one — e.g. both the order detail and the orders list."
+msgid ""
+"Where the withdrawal button appears in the customer view. You can select "
+"more than one — e.g. both the order detail and the orders list."
 msgstr ""
 
 #: includes/class-pcwb-settings.php:304
@@ -542,7 +621,9 @@ msgid "Add a \"Withdrawal\" tab to the My Account navigation"
 msgstr ""
 
 #: includes/class-pcwb-settings.php:311
-msgid "Adds a dedicated page under My Account that lists the customer's orders still within the cooling-off period, each with a withdrawal button."
+msgid ""
+"Adds a dedicated page under My Account that lists the customer's orders "
+"still within the cooling-off period, each with a withdrawal button."
 msgstr ""
 
 #: includes/class-pcwb-settings.php:316
@@ -554,8 +635,12 @@ msgid "Require the customer to enter a bank account for the refund"
 msgstr "Vyžadovať, aby zákazník zadal číslo bankového účtu na vrátenie peňazí"
 
 #: includes/class-pcwb-settings.php:323
-msgid "When enabled, the bank account field in the withdrawal form is mandatory and the form no longer offers a refund to the original payment method."
-msgstr "Ak je zapnuté, pole na číslo účtu vo formulári odstúpenia je povinné a formulár už neponúka vrátenie peňazí na pôvodnú platobnú metódu."
+msgid ""
+"When enabled, the bank account field in the withdrawal form is mandatory and "
+"the form no longer offers a refund to the original payment method."
+msgstr ""
+"Ak je zapnuté, pole na číslo účtu vo formulári odstúpenia je povinné a "
+"formulár už neponúka vrátenie peňazí na pôvodnú platobnú metódu."
 
 #: includes/class-pcwb-settings.php:328
 msgid "Guest withdrawal form"
@@ -568,14 +653,23 @@ msgstr "Povoliť shortcode pre neprihlásených zákazníkov"
 #. translators: %s: shortcode wrapped in <code>
 #: includes/class-pcwb-settings.php:339
 #, php-format
-msgid "Place %s on any page (e.g. a public landing page). The form will ask for an order number and the billing email, then show the withdrawal form."
-msgstr "Vložte %s na ľubovoľnú stránku (napr. verejnú landing page). Formulár sa zákazníka opýta na číslo objednávky a fakturačný e-mail a potom zobrazí formulár na odstúpenie."
+msgid ""
+"Place %s on any page (e.g. a public landing page). The form will ask for an "
+"order number and the billing email, then show the withdrawal form."
+msgstr ""
+"Vložte %s na ľubovoľnú stránku (napr. verejnú landing page). Formulár sa "
+"zákazníka opýta na číslo objednávky a fakturačný e-mail a potom zobrazí "
+"formulár na odstúpenie."
 
 #: purchase-contract-withdrawal-button-for-woocommerce.php:109
-msgid "Purchase Contract Withdrawal Button for WooCommerce requires WooCommerce to be installed and active."
-msgstr "Plugin Purchase Contract Withdrawal Button for WooCommerce vyžaduje nainštalovaný a aktívny WooCommerce."
+msgid ""
+"Purchase Contract Withdrawal Button for WooCommerce requires WooCommerce to "
+"be installed and active."
+msgstr ""
+"Plugin Purchase Contract Withdrawal Button for WooCommerce vyžaduje "
+"nainštalovaný a aktívny WooCommerce."
 
-#: purchase-contract-withdrawal-button-for-woocommerce.php:283
+#: purchase-contract-withdrawal-button-for-woocommerce.php:409
 msgid "Settings"
 msgstr "Nastavenia"
 
@@ -601,23 +695,38 @@ msgstr "Telefón"
 msgid "Address"
 msgstr "Adresa"
 
+#: templates/emails/admin-withdrawal-notification.php:49
+#: templates/emails/plain/admin-withdrawal-notification.php:28
+#: templates/withdrawal-form.php:72
+msgid "Total"
+msgstr "Celková suma"
+
 #: templates/emails/admin-withdrawal-notification.php:53
-#: templates/emails/plain/admin-withdrawal-notification.php:31
+#: templates/emails/plain/admin-withdrawal-notification.php:29
+msgid "Withdrawn products"
+msgstr "Vracané produkty"
+
+#: templates/emails/admin-withdrawal-notification.php:59
+msgid "(whole order)"
+msgstr "(celá objednávka)"
+
+#: templates/emails/admin-withdrawal-notification.php:68
+#: templates/emails/plain/admin-withdrawal-notification.php:33
 msgid "Completion date"
 msgstr "Dátum dokončenia"
 
-#: templates/emails/admin-withdrawal-notification.php:63
-#: templates/emails/plain/admin-withdrawal-notification.php:33
+#: templates/emails/admin-withdrawal-notification.php:78
+#: templates/emails/plain/admin-withdrawal-notification.php:35
 msgid "Original payment method"
 msgstr "Pôvodná platobná metóda"
 
-#: templates/emails/admin-withdrawal-notification.php:66
-#: templates/emails/plain/admin-withdrawal-notification.php:34
+#: templates/emails/admin-withdrawal-notification.php:81
+#: templates/emails/plain/admin-withdrawal-notification.php:36
 msgid "Reason"
 msgstr "Dôvod"
 
-#: templates/emails/admin-withdrawal-notification.php:67
-#: templates/emails/plain/admin-withdrawal-notification.php:34
+#: templates/emails/admin-withdrawal-notification.php:82
+#: templates/emails/plain/admin-withdrawal-notification.php:36
 msgid "(not provided)"
 msgstr "(neuvedený)"
 
@@ -630,41 +739,54 @@ msgstr "Dobrý deň,"
 #: templates/emails/customer-withdrawal-confirmation.php:31
 #: templates/emails/plain/customer-withdrawal-confirmation.php:23
 #, php-format
-msgid "We have received your withdrawal from the purchase contract for order no. %1$s placed on %2$s."
-msgstr "Potvrdzujeme prijatie Vášho odstúpenia od kúpnej zmluvy k objednávke č. %1$s zo dňa %2$s."
+msgid ""
+"We have received your withdrawal from the purchase contract for order no. "
+"%1$s placed on %2$s."
+msgstr ""
+"Potvrdzujeme prijatie Vášho odstúpenia od kúpnej zmluvy k objednávke č. %1$s "
+"zo dňa %2$s."
 
-#: templates/emails/customer-withdrawal-confirmation.php:38
+#: templates/emails/customer-withdrawal-confirmation.php:45
 msgid "Next steps"
 msgstr "Ďalší postup"
 
-#: templates/emails/customer-withdrawal-confirmation.php:41
-#: templates/emails/plain/customer-withdrawal-confirmation.php:30
-msgid "Please return the goods to our address within 14 days of submitting this withdrawal."
-msgstr "Tovar prosím zašlite späť na našu adresu do 14 dní od podania tohto odstúpenia."
+#: templates/emails/customer-withdrawal-confirmation.php:48
+#: templates/emails/plain/customer-withdrawal-confirmation.php:36
+msgid ""
+"Please return the goods to our address within 14 days of submitting this "
+"withdrawal."
+msgstr ""
+"Tovar prosím zašlite späť na našu adresu do 14 dní od podania tohto "
+"odstúpenia."
 
-#: templates/emails/customer-withdrawal-confirmation.php:42
-#: templates/emails/plain/customer-withdrawal-confirmation.php:31
+#: templates/emails/customer-withdrawal-confirmation.php:49
+#: templates/emails/plain/customer-withdrawal-confirmation.php:37
 msgid "We recommend shipping with tracking and insurance."
 msgstr "Odporúčame tovar zaslať doporučene a poistené."
 
 #. translators: %s: total amount
-#: templates/emails/customer-withdrawal-confirmation.php:47
-#: templates/emails/plain/customer-withdrawal-confirmation.php:34
+#: templates/emails/customer-withdrawal-confirmation.php:54
+#: templates/emails/plain/customer-withdrawal-confirmation.php:40
 #, php-format
-msgid "Once we receive the goods we will refund the paid amount (%s) within 14 days."
+msgid ""
+"Once we receive the goods we will refund the paid amount (%s) within 14 days."
 msgstr "Po obdržaní tovaru Vám vrátime zaplatenú sumu (%s) do 14 dní."
 
-#: templates/emails/plain/admin-withdrawal-notification.php:36
+#: templates/emails/plain/admin-withdrawal-notification.php:38
 msgid "View order:"
 msgstr "Detail objednávky:"
 
-#: templates/emails/plain/customer-withdrawal-confirmation.php:29
+#: templates/emails/plain/customer-withdrawal-confirmation.php:35
 msgid "Next steps:"
 msgstr "Ďalší postup:"
 
 #: templates/guest-lookup.php:23
-msgid "Enter your order number and the email address used when placing the order to continue."
-msgstr "Pre pokračovanie zadajte číslo objednávky a e-mailovú adresu, ktorú ste použili pri objednávaní."
+msgid ""
+"Enter your order number and the email address used when placing the order to "
+"continue."
+msgstr ""
+"Pre pokračovanie zadajte číslo objednávky a e-mailovú adresu, ktorú ste "
+"použili pri objednávaní."
 
 #: templates/guest-lookup.php:38 templates/withdrawal-form.php:52
 msgid "Order number"
@@ -685,46 +807,69 @@ msgstr "Odstúpenie od kúpnej zmluvy"
 #. translators: 1: order number, 2: deadline date
 #: templates/withdrawal-form.php:34
 #, php-format
-msgid "Complete the form below to withdraw from purchase contract no. %1$s. The cooling-off period ends on %2$s."
-msgstr "Vyplňte nasledujúci formulár pre odstúpenie od kúpnej zmluvy č. %1$s. Lehota pre odstúpenie vyprší %2$s."
+msgid ""
+"Complete the form below to withdraw from purchase contract no. %1$s. The "
+"cooling-off period ends on %2$s."
+msgstr ""
+"Vyplňte nasledujúci formulár pre odstúpenie od kúpnej zmluvy č. %1$s. Lehota "
+"pre odstúpenie vyprší %2$s."
 
 #: templates/withdrawal-form.php:56
 msgid "Order date"
 msgstr "Dátum objednávky"
 
-#: templates/withdrawal-form.php:79
+#: templates/withdrawal-form.php:91
+msgid "Products you are withdrawing from"
+msgstr "Produkty, od ktorých odstupujete"
+
+#: templates/withdrawal-form.php:93
+msgid "(untick the ones you are keeping)"
+msgstr "(odznačte tie, ktoré si nechávate)"
+
+#: templates/withdrawal-form.php:114
+msgid "Quantity"
+msgstr "Počet kusov"
+
+#: templates/withdrawal-form.php:130
 msgid "Bank account for refund"
 msgstr "Bankový účet pre vrátenie peňazí"
 
-#: templates/withdrawal-form.php:81
+#: templates/withdrawal-form.php:132
 msgid "(required)"
 msgstr "(povinné)"
 
-#: templates/withdrawal-form.php:83
+#: templates/withdrawal-form.php:134
 msgid "(optional — leave empty to refund to the original payment method)"
-msgstr "(voliteľné — ponechajte prázdne pre vrátenie na pôvodnú platobnú metódu)"
+msgstr ""
+"(voliteľné — ponechajte prázdne pre vrátenie na pôvodnú platobnú metódu)"
 
-#: templates/withdrawal-form.php:91
+#: templates/withdrawal-form.php:142
 msgid "Reason for withdrawal"
 msgstr "Dôvod odstúpenia"
 
-#: templates/withdrawal-form.php:92
+#: templates/withdrawal-form.php:143
 msgid "(optional)"
 msgstr "(nepovinné)"
 
-#: templates/withdrawal-form.php:100
+#: templates/withdrawal-form.php:151
 msgid "I confirm that I am withdrawing from the purchase contract"
 msgstr "Potvrdzujem, že odstupujem od kúpnej zmluvy"
 
-#: templates/withdrawal-form.php:101
-msgid "and I understand that I must return the purchased goods within 14 days of submitting this withdrawal. The refund will be issued after the returned goods are received."
-msgstr "a beriem na vedomie, že zakúpený tovar som povinný/povinná vrátiť do 14 dní od podania tohto odstúpenia. Peniaze budú vrátené po obdržaní vráteného tovaru."
+#: templates/withdrawal-form.php:152
+msgid ""
+"and I understand that I must return the purchased goods within 14 days of "
+"submitting this withdrawal. The refund will be issued after the returned "
+"goods are received."
+msgstr ""
+"a beriem na vedomie, že zakúpený tovar som povinný/povinná vrátiť do 14 dní "
+"od podania tohto odstúpenia. Peniaze budú vrátené po obdržaní vráteného "
+"tovaru."
 
-#: templates/withdrawal-form.php:107
+#: templates/withdrawal-form.php:158
 msgid "Confirm withdrawal"
 msgstr "Potvrdiť odstúpenie od zmluvy"
 
-#: templates/withdrawal-form.php:110
+#: templates/withdrawal-form.php:161
 msgid "Cancel"
 msgstr "Zrušiť"
 

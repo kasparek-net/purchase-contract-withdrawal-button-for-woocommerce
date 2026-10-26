@@ -223,7 +223,7 @@ class PCWB_Frontend {
         $reason  = isset( $_POST['reason'] ) ? sanitize_textarea_field( wp_unslash( $_POST['reason'] ) ) : '';
         $account = isset( $_POST['refund_account'] ) ? sanitize_text_field( wp_unslash( $_POST['refund_account'] ) ) : '';
 
-        $result = self::do_submit( $order, $reason, $account, 'customer' );
+        $result = self::do_submit( $order, $reason, $account, 'customer', 0, self::items_from_post( $order ) );
         if ( is_wp_error( $result ) ) {
             wp_die( esc_html( $result->get_error_message() ), '', [ 'response' => 400 ] );
         }
@@ -237,6 +237,26 @@ class PCWB_Frontend {
     }
 
     /**
+     * Read the product selection from the submitted form.
+     *
+     * Forms rendered by an older theme override don't contain the selection at all;
+     * those keep withdrawing the whole order.
+     *
+     * @param WC_Order $order Order.
+     * @return array|null Item ID => qty, [] for the whole order, null when nothing was ticked.
+     */
+    public static function items_from_post( WC_Order $order ) {
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Called after the caller verified the nonce.
+        if ( empty( $_POST['pcwb_items_shown'] ) ) {
+            return [];
+        }
+        $checked = isset( $_POST['pcwb_items'] ) ? map_deep( wp_unslash( (array) $_POST['pcwb_items'] ), 'absint' ) : [];
+        $qty     = isset( $_POST['pcwb_qty'] ) ? map_deep( wp_unslash( (array) $_POST['pcwb_qty'] ), 'absint' ) : [];
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+        return pcwb_sanitize_items( $order, $checked, $qty );
+    }
+
+    /**
      * Shared submission pipeline used by customer, guest, and admin flows.
      *
      * @param WC_Order $order    Order being withdrawn.
@@ -244,9 +264,10 @@ class PCWB_Frontend {
      * @param string   $account  Optional refund account.
      * @param string   $source   One of: customer, guest, admin.
      * @param int      $admin_id Admin user ID when $source = admin.
+     * @param array|null $items  Item ID => qty; [] = whole order; null = nothing selected.
      * @return true|WP_Error
      */
-    public static function do_submit( WC_Order $order, $reason = '', $account = '', $source = 'customer', $admin_id = 0 ) {
+    public static function do_submit( WC_Order $order, $reason = '', $account = '', $source = 'customer', $admin_id = 0, $items = [] ) {
         if ( $order->get_meta( '_pcwb_requested_at' ) ) {
             return new WP_Error( 'already_submitted', __( 'A withdrawal has already been submitted for this order.', 'purchase-contract-withdrawal-button-for-woocommerce' ) );
         }
@@ -263,16 +284,27 @@ class PCWB_Frontend {
             return new WP_Error( 'account_required', __( 'Please enter the bank account number for the refund.', 'purchase-contract-withdrawal-button-for-woocommerce' ) );
         }
 
+        if ( null === $items ) {
+            return new WP_Error( 'no_items', __( 'Please select at least one product you are withdrawing from.', 'purchase-contract-withdrawal-button-for-woocommerce' ) );
+        }
+
         $order->update_meta_data( '_pcwb_requested_at', $now );
         $order->update_meta_data( '_pcwb_reason', $reason );
         $order->update_meta_data( '_pcwb_refund_account', $account );
         $order->update_meta_data( '_pcwb_source', $source );
+        if ( empty( $items ) ) {
+            $order->delete_meta_data( '_pcwb_items' );
+        } else {
+            $order->update_meta_data( '_pcwb_items', $items );
+        }
         if ( 'admin' === $source && $admin_id > 0 ) {
             $order->update_meta_data( '_pcwb_submitted_by', $admin_id );
         }
 
         $intro = self::submission_intro( $source, $admin_id );
         $note  = $intro . "\n";
+        /* translators: %s: list of withdrawn products, e.g. "1× Dress, 2× Socks" */
+        $note .= sprintf( __( 'Products: %s', 'purchase-contract-withdrawal-button-for-woocommerce' ), self::items_summary( $order ) ) . "\n";
         if ( $reason ) {
             /* translators: %s: customer-provided reason */
             $note .= sprintf( __( 'Reason: %s', 'purchase-contract-withdrawal-button-for-woocommerce' ), $reason ) . "\n";
@@ -347,6 +379,7 @@ class PCWB_Frontend {
             '_pcwb_reason',
             '_pcwb_refund_account',
             '_pcwb_source',
+            '_pcwb_items',
             '_pcwb_submitted_by',
             '_pcwb_resolved_at',
             '_pcwb_resolved_by',
@@ -361,6 +394,22 @@ class PCWB_Frontend {
         do_action( 'pcwb_after_delete', $order );
 
         return true;
+    }
+
+    /**
+     * Products line for order notes, marking partial withdrawals.
+     *
+     * @param WC_Order $order Order.
+     * @return string
+     */
+    public static function items_summary( WC_Order $order ) {
+        $list = pcwb_format_withdrawn_items( $order );
+        if ( ! pcwb_is_partial( $order ) ) {
+            /* translators: %s: list of products */
+            return sprintf( __( '%s (whole order)', 'purchase-contract-withdrawal-button-for-woocommerce' ), $list );
+        }
+        /* translators: 1: list of products, 2: refund amount */
+        return sprintf( __( '%1$s (partial withdrawal, %2$s)', 'purchase-contract-withdrawal-button-for-woocommerce' ), $list, html_entity_decode( wp_strip_all_tags( wc_price( pcwb_get_withdrawn_amount( $order ), [ 'currency' => $order->get_currency() ] ) ), ENT_QUOTES, 'UTF-8' ) );
     }
 
     /**
