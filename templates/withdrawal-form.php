@@ -6,7 +6,7 @@
  * yourtheme/purchase-contract-withdrawal-button-for-woocommerce/withdrawal-form.php
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.4.0
+ * @version 1.5.0
  *
  * @var WC_Order $order
  * @var string   $back_url
@@ -144,6 +144,10 @@ $account_required = pcwb_is_refund_account_required();
         </label>
         <textarea id="pcwb_reason" name="reason" rows="4"></textarea>
     </p>
+
+    <?php if ( pcwb_get_return_instructions() ) : ?>
+        <div class="pcwb-return-instructions"><?php echo wp_kses_post( wpautop( pcwb_get_return_instructions() ) ); ?></div>
+    <?php endif; ?>
 
     <p class="pcwb-confirm-box">
         <label>

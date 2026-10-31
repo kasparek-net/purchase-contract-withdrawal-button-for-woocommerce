@@ -5,7 +5,7 @@
  * Override by copying to yourtheme/purchase-contract-withdrawal-button-for-woocommerce/emails/customer-withdrawal-confirmation.php
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.4.0
+ * @version 1.5.0
  *
  * @var WC_Order $order
  * @var string   $email_heading
@@ -59,6 +59,10 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 </ol>
 
 <?php
+if ( pcwb_get_return_instructions() ) {
+    echo '<div class="pcwb-return-instructions">' . wp_kses_post( wpautop( pcwb_get_return_instructions() ) ) . '</div>';
+}
+
 if ( $additional_content ) {
     echo wp_kses_post( wpautop( wptexturize( $additional_content ) ) );
 }

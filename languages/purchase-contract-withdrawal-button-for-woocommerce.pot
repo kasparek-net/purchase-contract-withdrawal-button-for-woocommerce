@@ -842,3 +842,11 @@ msgstr ""
 #: templates/withdrawal-form.php:161
 msgid "Cancel"
 msgstr ""
+
+#: includes/class-pcwb-settings.php
+msgid "Return instructions"
+msgstr ""
+
+#: includes/class-pcwb-settings.php
+msgid "Where and how to send the goods back (address, parcel service, contact). Shown in the withdrawal form, after submission and in the customer confirmation email. Basic HTML is allowed. Leave empty to hide."
+msgstr ""

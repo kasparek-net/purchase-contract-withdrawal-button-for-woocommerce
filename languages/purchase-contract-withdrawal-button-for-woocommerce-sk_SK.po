@@ -875,3 +875,9 @@ msgstr "Zrušiť"
 
 #~ msgid "Customer submitted withdrawal from purchase contract."
 #~ msgstr "Odstúpenie od zmluvy podané zákazníkom."
+
+msgid "Return instructions"
+msgstr "Kam vrátiť tovar"
+
+msgid "Where and how to send the goods back (address, parcel service, contact). Shown in the withdrawal form, after submission and in the customer confirmation email. Basic HTML is allowed. Leave empty to hide."
+msgstr "Kam a ako poslať tovar späť (adresa, prepravca, kontakt). Zobrazí sa vo formulári na odstúpenie, po jeho odoslaní a v potvrdzovacom e-maile zákazníkovi. Možno použiť základné HTML. Prázdne pole = nezobrazí sa."

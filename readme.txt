@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, refund, gdpr, eu
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 
 == Changelog ==
 
+= 1.5.0 =
+* New: "Return instructions" setting — tell customers where and how to send the goods back (address, parcel service, contact). Shown in the withdrawal form, after submission and in the customer confirmation email. Filter `pcwb_return_instructions`.
+
 = 1.4.1 =
 * Fix: the refund amount of a whole-order withdrawal showed 0 once the order had been refunded; it now shows the order total again.
 
@@ -173,6 +176,9 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Adds an optional return-address text shown to customers in the form, after submission and in the confirmation email.
 
 = 1.4.1 =
 Fixes the refund amount shown for already refunded whole-order withdrawals.

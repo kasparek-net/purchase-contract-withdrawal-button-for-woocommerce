@@ -3,7 +3,7 @@
  * Customer withdrawal confirmation — plain text.
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.4.0
+ * @version 1.5.0
  *
  * @var WC_Order $order
  * @var string   $email_heading
@@ -41,6 +41,10 @@ printf(
     esc_html( wp_strip_all_tags( wc_price( pcwb_get_withdrawn_amount( $order ), [ 'currency' => $order->get_currency() ] ) ) )
 );
 echo "\n\n";
+
+if ( pcwb_get_return_instructions() ) {
+    echo esc_html( html_entity_decode( wp_strip_all_tags( pcwb_get_return_instructions() ), ENT_QUOTES, 'UTF-8' ) ) . "\n\n";
+}
 
 if ( $additional_content ) {
     echo esc_html( wp_strip_all_tags( $additional_content ) ) . "\n\n";

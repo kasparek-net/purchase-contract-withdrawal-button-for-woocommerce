@@ -103,6 +103,15 @@ class PCWB_Settings {
         );
         register_setting(
             'pcwb_settings',
+            'pcwb_return_instructions',
+            [
+                'type'              => 'string',
+                'sanitize_callback' => 'wp_kses_post',
+                'default'           => '',
+            ]
+        );
+        register_setting(
+            'pcwb_settings',
             'pcwb_guest_enabled',
             [
                 'type'              => 'string',
@@ -202,6 +211,7 @@ class PCWB_Settings {
         $menu_tab_on  = 'yes' === get_option( 'pcwb_menu_tab_enabled', 'no' );
         $guest_on     = 'yes' === get_option( 'pcwb_guest_enabled', 'no' );
         $account_required = 'yes' === get_option( 'pcwb_refund_account_required', 'no' );
+        $return_text  = (string) get_option( 'pcwb_return_instructions', '' );
         $all_statuses = wc_get_order_statuses();
         $positions    = self::get_positions();
         ?>
@@ -321,6 +331,15 @@ class PCWB_Settings {
                                 <?php esc_html_e( 'Require the customer to enter a bank account for the refund', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?>
                             </label>
                             <p class="description"><?php esc_html_e( 'When enabled, the bank account field in the withdrawal form is mandatory and the form no longer offers a refund to the original payment method.', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="pcwb_return_instructions"><?php esc_html_e( 'Return instructions', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></label>
+                        </th>
+                        <td>
+                            <textarea id="pcwb_return_instructions" name="pcwb_return_instructions" rows="8" class="large-text"><?php echo esc_textarea( $return_text ); ?></textarea>
+                            <p class="description"><?php esc_html_e( 'Where and how to send the goods back (address, parcel service, contact). Shown in the withdrawal form, after submission and in the customer confirmation email. Basic HTML is allowed. Leave empty to hide.', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></p>
                         </td>
                     </tr>
                     <tr>

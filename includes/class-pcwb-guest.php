@@ -43,6 +43,9 @@ class PCWB_Guest {
             echo '<div class="woocommerce-message pcwb-success-notice">';
             echo esc_html__( 'Your withdrawal has been submitted. A confirmation has been sent to your email.', 'purchase-contract-withdrawal-button-for-woocommerce' );
             echo '</div>';
+            if ( pcwb_get_return_instructions() ) {
+                echo '<div class="pcwb-return-instructions">' . wp_kses_post( wpautop( pcwb_get_return_instructions() ) ) . '</div>';
+            }
             return ob_get_clean();
         }
 

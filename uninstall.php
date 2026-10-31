@@ -17,6 +17,8 @@ delete_option( 'pcwb_new_status' );
 delete_option( 'pcwb_button_position' );
 delete_option( 'pcwb_button_positions' );
 delete_option( 'pcwb_menu_tab_enabled' );
+delete_option( 'pcwb_return_instructions' );
+delete_option( 'pcwb_refund_account_required' );
 delete_option( 'pcwb_rewrite_marker' );
 delete_option( 'pcwb_custom_css' );
 
