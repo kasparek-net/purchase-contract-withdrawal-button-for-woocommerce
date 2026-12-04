@@ -21,3 +21,4 @@
 /phpunit.xml.dist
 /tests
 languages/*.po
+.nahledy
