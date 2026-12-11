@@ -3,7 +3,7 @@
  * Admin withdrawal notification — HTML.
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.4.0
+ * @version 1.6.0
  *
  * @var WC_Order $order
  * @var string   $reason
@@ -28,6 +28,10 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
         <td>
             <a href="<?php echo esc_url( $order->get_edit_order_url() ); ?>">#<?php echo esc_html( $order->get_order_number() ); ?></a>
         </td>
+    </tr>
+    <tr>
+        <th><?php esc_html_e( 'Submitted', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></th>
+        <td><?php echo esc_html( pcwb_format_submitted_at( $order ) ); ?></td>
     </tr>
     <tr>
         <th><?php esc_html_e( 'Customer', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></th>

@@ -3,7 +3,7 @@
  * Customer withdrawal confirmation — plain text.
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.5.0
+ * @version 1.6.0
  *
  * @var WC_Order $order
  * @var string   $email_heading
@@ -25,6 +25,12 @@ printf(
     esc_html( wc_format_datetime( $order->get_date_created() ) )
 );
 echo "\n\n";
+
+echo esc_html__( 'Withdrawal from purchase contract', 'purchase-contract-withdrawal-button-for-woocommerce' ) . "\n";
+foreach ( pcwb_get_statement_rows( $order ) as $pcwb_label => $pcwb_value ) {
+    echo esc_html( $pcwb_label . ': ' . $pcwb_value ) . "\n";
+}
+echo "\n";
 
 echo esc_html__( 'Withdrawn products:', 'purchase-contract-withdrawal-button-for-woocommerce' ) . "\n";
 foreach ( pcwb_get_withdrawn_items( $order ) as $pcwb_line ) {

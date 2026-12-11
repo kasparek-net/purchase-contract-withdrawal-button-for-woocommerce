@@ -21,6 +21,7 @@ echo esc_html( wp_strip_all_tags( $email_heading ) ) . "\n\n";
 echo esc_html__( 'A customer has submitted a withdrawal from a purchase contract.', 'purchase-contract-withdrawal-button-for-woocommerce' ) . "\n\n";
 
 echo esc_html__( 'Order', 'purchase-contract-withdrawal-button-for-woocommerce' ) . ': #' . esc_html( $order->get_order_number() ) . "\n";
+echo esc_html__( 'Submitted', 'purchase-contract-withdrawal-button-for-woocommerce' ) . ': ' . esc_html( pcwb_format_submitted_at( $order ) ) . "\n";
 echo esc_html__( 'Customer', 'purchase-contract-withdrawal-button-for-woocommerce' ) . ': ' . esc_html( $order->get_formatted_billing_full_name() ) . "\n";
 echo esc_html__( 'Email', 'purchase-contract-withdrawal-button-for-woocommerce' ) . ': ' . esc_html( $order->get_billing_email() ) . "\n";
 echo esc_html__( 'Phone', 'purchase-contract-withdrawal-button-for-woocommerce' ) . ': ' . esc_html( $order->get_billing_phone() ) . "\n";

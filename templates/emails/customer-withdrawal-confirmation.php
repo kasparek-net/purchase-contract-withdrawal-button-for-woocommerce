@@ -5,7 +5,7 @@
  * Override by copying to yourtheme/purchase-contract-withdrawal-button-for-woocommerce/emails/customer-withdrawal-confirmation.php
  *
  * @package PurchaseContractWithdrawalButtonForWooCommerce
- * @version 1.5.0
+ * @version 1.6.0
  *
  * @var WC_Order $order
  * @var string   $email_heading
@@ -34,6 +34,17 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
     );
     ?>
 </p>
+
+<h2><?php esc_html_e( 'Withdrawal from purchase contract', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></h2>
+
+<table cellspacing="0" cellpadding="6" style="width:100%;border:1px solid #e5e5e5;margin-bottom:16px;">
+    <?php foreach ( pcwb_get_statement_rows( $order ) as $pcwb_label => $pcwb_value ) : ?>
+        <tr>
+            <th scope="row" style="text-align:left;vertical-align:top;"><?php echo esc_html( $pcwb_label ); ?></th>
+            <td style="text-align:left;"><?php echo nl2br( esc_html( $pcwb_value ) ); ?></td>
+        </tr>
+    <?php endforeach; ?>
+</table>
 
 <p><strong><?php esc_html_e( 'Withdrawn products:', 'purchase-contract-withdrawal-button-for-woocommerce' ); ?></strong></p>
 <ul>

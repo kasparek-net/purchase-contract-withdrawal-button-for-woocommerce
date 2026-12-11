@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, refund, gdpr, eu
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Both emails are registered as standard WooCommerce email classes and can be cust
 
 = Legal context =
 
-This plugin is designed to help merchants comply with EU Directive 2023/2673, which requires online merchants to provide consumers with a direct online function to withdraw from a contract — the same way they could enter into it. In the Czech Republic, this obligation enters into force on **19 June 2026** under § 1830a of the Civil Code (the so-called "button amendment 2.0"). Similar transposition is required across all EU member states.
+This plugin is designed to help merchants comply with EU Directive 2023/2673, which requires online merchants to provide consumers with a direct online function to withdraw from a contract — the same way they could enter into it. In the Czech Republic, this obligation enters into force on **1 January 2027** under § 1830a of the Civil Code (the so-called "button amendment 2.0"). Similar transposition is required across all EU member states.
 
 The plugin is not legal advice. Merchants remain responsible for ensuring their full implementation (including terms and conditions, refund processing, and goods return) complies with applicable law.
 
@@ -100,6 +100,13 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 5. Guest withdrawal form after successful lookup — pre-filled order summary, optional refund account and reason, explicit confirmation.
 
 == Changelog ==
+
+= 1.6.0 =
+* New: the customer confirmation email repeats the content of the withdrawal (name, email, order, refund account, reason) together with the date and time it was submitted. The admin email shows the submission time too.
+* Fix: after submitting the guest form the customer was redirected to the homepage without any confirmation; the form page now shows the success message and return instructions.
+* Fix: an unknown order number in the guest form could open the customer's most recent order instead of reporting that the order was not found.
+* Fix: the page with the guest form is excluded from page caching, so the form no longer fails with an expired security check.
+* Legal: the Czech obligation (§ 1830a Civil Code) applies from 1 January 2027.
 
 = 1.5.0 =
 * New: "Return instructions" setting — tell customers where and how to send the goods back (address, parcel service, contact). Shown in the withdrawal form, after submission and in the customer confirmation email. Filter `pcwb_return_instructions`.
@@ -176,6 +183,9 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Fixes the guest form confirmation and adds the content, date and time of the withdrawal to the confirmation email.
 
 = 1.5.0 =
 Adds an optional return-address text shown to customers in the form, after submission and in the confirmation email.

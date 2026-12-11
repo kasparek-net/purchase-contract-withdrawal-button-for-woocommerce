@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Purchase Contract Withdrawal Button for WooCommerce
  * Plugin URI: https://github.com/kasparek-net/purchase-contract-withdrawal-button-for-woocommerce
- * Description: Adds a "Withdraw from purchase contract" button for logged-in customers and an optional shortcode-based form for guests. Centralised admin overview of withdrawal requests, CSV export, configurable cooling-off period and reference date, automated emails. Designed to comply with EU Directive 2023/2673 — required in the Czech Republic from 19 June 2026 (§ 1830a Civil Code).
- * Version: 1.5.0
+ * Description: Adds a "Withdraw from purchase contract" button for logged-in customers and an optional shortcode-based form for guests. Centralised admin overview of withdrawal requests, CSV export, configurable cooling-off period and reference date, automated emails. Designed to comply with EU Directive 2023/2673 — required in the Czech Republic from 1 January 2027 (§ 1830a Civil Code).
+ * Version: 1.6.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PCWB_VERSION', '1.5.0' );
+define( 'PCWB_VERSION', '1.6.0' );
 define( 'PCWB_PLUGIN_FILE', __FILE__ );
 define( 'PCWB_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PCWB_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -373,6 +373,37 @@ function pcwb_format_withdrawn_items( $order ) {
         $parts[] = $line['qty'] . '× ' . $line['item']->get_name();
     }
     return implode( ', ', $parts );
+}
+
+/**
+ * Date and time the customer submitted the withdrawal, in the shop's format and timezone.
+ *
+ * @param WC_Order $order Order.
+ * @return string Empty when there is no withdrawal.
+ */
+function pcwb_format_submitted_at( $order ) {
+    $submitted = date_create_immutable( (string) $order->get_meta( '_pcwb_requested_at' ) ?: 'invalid', wp_timezone() );
+    return $submitted ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $submitted->getTimestamp() ) : '';
+}
+
+/**
+ * Content of the customer's withdrawal statement, as repeated in the confirmation email.
+ *
+ * @param WC_Order $order Order.
+ * @return array<string,string> Label => value, plain text.
+ */
+function pcwb_get_statement_rows( $order ) {
+    $account = (string) $order->get_meta( '_pcwb_refund_account' );
+    $reason  = (string) $order->get_meta( '_pcwb_reason' );
+    $rows    = [
+        __( 'Submitted', 'purchase-contract-withdrawal-button-for-woocommerce' ) => pcwb_format_submitted_at( $order ),
+        __( 'Customer', 'purchase-contract-withdrawal-button-for-woocommerce' )     => $order->get_formatted_billing_full_name(),
+        __( 'Email', 'purchase-contract-withdrawal-button-for-woocommerce' )        => $order->get_billing_email(),
+        __( 'Order number', 'purchase-contract-withdrawal-button-for-woocommerce' ) => $order->get_order_number(),
+        __( 'Refund account', 'purchase-contract-withdrawal-button-for-woocommerce' ) => '' !== $account ? $account : __( 'Original payment method', 'purchase-contract-withdrawal-button-for-woocommerce' ),
+        __( 'Reason', 'purchase-contract-withdrawal-button-for-woocommerce' )       => '' !== $reason ? $reason : __( '(not provided)', 'purchase-contract-withdrawal-button-for-woocommerce' ),
+    ];
+    return array_filter( $rows, 'strlen' );
 }
 
 /**

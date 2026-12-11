@@ -4,7 +4,7 @@
 
 A WooCommerce plugin that adds a customer-facing "Withdraw from purchase contract" button to the My Account order detail page, with a two-step submission flow, configurable cooling-off period, and automated email confirmation.
 
-Designed to help merchants comply with **EU Directive 2023/2673** — which requires online merchants to provide consumers with a direct online function to withdraw from a contract. In the Czech Republic this is enforced from **19 June 2026** under § 1830a of the Civil Code ("button amendment 2.0"). Equivalent transposition is required across all EU member states.
+Designed to help merchants comply with **EU Directive 2023/2673** — which requires online merchants to provide consumers with a direct online function to withdraw from a contract. In the Czech Republic this is enforced from **1 January 2027** under § 1830a of the Civil Code ("button amendment 2.0"). Equivalent transposition is required across all EU member states.
 
 ## Features
 

@@ -18,7 +18,23 @@ class PCWB_Guest {
 
     public static function init() {
         add_shortcode( self::SHORTCODE, [ __CLASS__, 'shortcode' ] );
+        add_action( 'template_redirect', [ __CLASS__, 'prevent_caching' ], 1 );
         add_action( 'template_redirect', [ __CLASS__, 'maybe_handle_submit' ], 5 );
+    }
+
+    /**
+     * Keep the form page out of page caches: a cached page would serve an expired nonce
+     * and the customer could not submit the withdrawal.
+     */
+    public static function prevent_caching() {
+        $post = get_queried_object();
+        if ( ! $post instanceof WP_Post || ! has_shortcode( $post->post_content, self::SHORTCODE ) ) {
+            return;
+        }
+        if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+            define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- De facto standard constant read by caching plugins.
+        }
+        nocache_headers();
     }
 
     public static function is_enabled() {
@@ -40,6 +56,8 @@ class PCWB_Guest {
         // Success after submit (set via query arg by maybe_handle_submit).
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing flag.
         if ( isset( $_GET['pcwb_guest'] ) && 'success' === sanitize_key( wp_unslash( $_GET['pcwb_guest'] ) ) ) {
+            // Some themes turn WooCommerce messages into a disappearing toast, the heading stays.
+            echo '<h2 class="pcwb-form-heading">' . esc_html__( 'Withdrawal has been submitted', 'purchase-contract-withdrawal-button-for-woocommerce' ) . '</h2>';
             echo '<div class="woocommerce-message pcwb-success-notice">';
             echo esc_html__( 'Your withdrawal has been submitted. A confirmation has been sent to your email.', 'purchase-contract-withdrawal-button-for-woocommerce' );
             echo '</div>';
@@ -114,7 +132,7 @@ class PCWB_Guest {
             wp_die( esc_html( $result->get_error_message() ), '', [ 'response' => 400 ] );
         }
 
-        $redirect = add_query_arg( 'pcwb_guest', 'success', wp_get_referer() ?: home_url( '/' ) );
+        $redirect = add_query_arg( 'pcwb_guest', 'success', get_permalink( get_queried_object_id() ) ?: home_url( '/' ) );
         wp_safe_redirect( $redirect );
         exit;
     }
@@ -215,24 +233,27 @@ class PCWB_Guest {
     }
 
     /**
-     * Resolve an order by user-supplied "order number". Most stores use the ID, but
-     * sequential-order-number plugins override it via the woocommerce_order_number filter.
+     * Resolve an order by user-supplied "order number". Most stores use the ID;
+     * sequential-order-number plugins keep their own number in `_order_number` meta.
+     * Only an order that really carries the given number is returned.
      */
     private static function find_order( $order_number ) {
-        $by_id = wc_get_order( absint( $order_number ) );
-        if ( $by_id && $by_id->get_order_number() === $order_number ) {
-            return $by_id;
-        }
+        $order_number = ltrim( trim( $order_number ), '#' );
 
-        $orders = wc_get_orders( [
-            'limit'       => 1,
-            'order_number' => $order_number,
-        ] );
-        if ( ! empty( $orders ) ) {
-            return $orders[0];
-        }
+        $candidates = [ wc_get_order( absint( $order_number ) ) ];
+        $candidates = array_merge( $candidates, wc_get_orders( [
+            'limit'      => 5,
+            'type'       => 'shop_order',
+            'meta_key'   => '_order_number', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Rate-limited single lookup.
+            'meta_value' => $order_number, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Rate-limited single lookup.
+        ] ) );
 
-        return $by_id ?: null;
+        foreach ( $candidates as $order ) {
+            if ( $order instanceof WC_Order && (string) $order->get_order_number() === $order_number ) {
+                return $order;
+            }
+        }
+        return null;
     }
 
     private static function issue_token( $order_id ) {
