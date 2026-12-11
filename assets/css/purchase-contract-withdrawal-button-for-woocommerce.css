@@ -41,6 +41,15 @@
     box-sizing: border-box;
 }
 
+/* Comfortable touch size and no zoom on focus in iOS. Zero specificity, so a theme
+   with its own input styles still wins. */
+:where(.pcwb-form .pcwb-field) :where(input[type="text"], input[type="email"], textarea) {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
 .pcwb-guest-lookup {
     margin: 24px 0;
 }

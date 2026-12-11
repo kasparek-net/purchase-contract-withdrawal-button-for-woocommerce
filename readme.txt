@@ -2,9 +2,9 @@
 Contributors: jakubkasparek
 Tags: woocommerce, withdrawal, refund, gdpr, eu
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,11 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 
 == Changelog ==
 
+= 1.6.1 =
+* Tweak: the form fields keep a comfortable height on themes that do not style them.
+* Fix: translations were loaded too early, which logged a notice on sites with debugging enabled.
+* Tested with WordPress 7.2 and WooCommerce 11.3.
+
 = 1.6.0 =
 * New: the customer confirmation email repeats the content of the withdrawal (name, email, order, refund account, reason) together with the date and time it was submitted. The admin email shows the submission time too.
 * Fix: after submitting the guest form the customer was redirected to the homepage without any confirmation; the form page now shows the success message and return instructions.
@@ -183,6 +188,9 @@ The plugin only stores data the customer has explicitly submitted (reason, refun
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Fixes the guest form confirmation and adds the content, date and time of the withdrawal to the confirmation email.
 
 = 1.6.0 =
 Fixes the guest form confirmation and adds the content, date and time of the withdrawal to the confirmation email.

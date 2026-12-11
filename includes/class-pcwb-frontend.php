@@ -12,6 +12,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 class PCWB_Frontend {
 
     public static function init() {
+        // Position labels are translated, so they must not be read before init.
+        add_action( 'init', [ __CLASS__, 'register_buttons' ] );
+        add_action( 'woocommerce_view_order', [ __CLASS__, 'maybe_render_form' ], 5, 1 );
+        add_action( 'woocommerce_view_order', [ __CLASS__, 'maybe_render_success' ], 1, 1 );
+        add_action( 'template_redirect', [ __CLASS__, 'handle_submit' ] );
+    }
+
+    public static function register_buttons() {
         $positions = PCWB_Settings::get_positions();
 
         foreach ( PCWB_Settings::get_active_positions() as $key ) {
@@ -27,10 +35,6 @@ class PCWB_Frontend {
                 add_action( $hook, [ __CLASS__, 'render_button' ], 20 );
             }
         }
-
-        add_action( 'woocommerce_view_order', [ __CLASS__, 'maybe_render_form' ], 5, 1 );
-        add_action( 'woocommerce_view_order', [ __CLASS__, 'maybe_render_success' ], 1, 1 );
-        add_action( 'template_redirect', [ __CLASS__, 'handle_submit' ] );
     }
 
     /**
